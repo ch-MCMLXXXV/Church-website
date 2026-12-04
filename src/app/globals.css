@@ -1,3 +1,109 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: var(--font-source-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-playfair), ui-serif, Georgia, serif;
+
+  --color-navy-50: #eef1f7;
+  --color-navy-100: #d5dcea;
+  --color-navy-300: #8d9bbb;
+  --color-navy-700: #263a63;
+  --color-navy-800: #1b2b4b;
+  --color-navy-900: #132038;
+  --color-navy-950: #0b1426;
+
+  --color-burgundy-50: #fbf1f2;
+  --color-burgundy-100: #f4dadd;
+  --color-burgundy-600: #93283a;
+  --color-burgundy-700: #7a1f2e;
+  --color-burgundy-800: #5f1724;
+
+  --color-gold-100: #f6edd8;
+  --color-gold-200: #ecdab0;
+  --color-gold-300: #dfc285;
+  --color-gold-400: #d1ab62;
+  --color-gold-500: #b98f42;
+  --color-gold-600: #957131;
+
+  --color-cream-50: #fcfaf5;
+  --color-cream-100: #f6f1e6;
+  --color-cream-200: #ece3d0;
+
+  --color-ink: #1d2230;
+  --color-muted: #5b6172;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-cream-50 font-sans text-ink antialiased;
+    font-size: 1.0625rem;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-navy-900;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold-500;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility eyebrow {
+  @apply text-sm font-semibold tracking-[0.18em] text-burgundy-700 uppercase;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply bg-burgundy-700 text-white hover:bg-burgundy-800;
+  }
+  .btn-gold {
+    @apply bg-gold-400 text-navy-950 hover:bg-gold-300;
+  }
+  .btn-outline-light {
+    @apply border border-white/60 text-white hover:border-white hover:bg-white/10;
+  }
+  .btn-outline {
+    @apply border border-navy-900/25 text-navy-900 hover:border-navy-900 hover:bg-navy-900/5;
+  }
+  .card {
+    @apply rounded-2xl border border-cream-200 bg-white shadow-[0_1px_2px_rgba(19,32,56,0.04),0_8px_24px_-12px_rgba(19,32,56,0.12)];
+  }
+  .prose-church {
+    @apply prose prose-lg max-w-none prose-headings:font-display prose-headings:text-navy-900 prose-p:text-ink/85 prose-a:text-burgundy-700 prose-a:underline-offset-2 prose-blockquote:border-gold-400 prose-blockquote:font-display prose-blockquote:text-navy-800 prose-li:text-ink/85 prose-strong:text-ink;
+  }
+  .ornament {
+    @apply flex items-center gap-3 text-gold-500;
+  }
+  .ornament::before,
+  .ornament::after {
+    content: '';
+    @apply h-px w-10 bg-current;
+  }
+}
