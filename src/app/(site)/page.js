@@ -7,26 +7,25 @@ import SectionHeading from '@/components/SectionHeading';
 import ServiceTimes from '@/components/ServiceTimes';
 import EventCard from '@/components/EventCard';
 import VideoEmbed from '@/components/VideoEmbed';
-import { getAbout, getEvents, getHome, getSermons, getSettings } from '@/sanity/data';
+import { getAbout, getEvents, getHome, getLatestSermon, getSettings } from '@/sanity/data';
 import { ministries } from '@/content/static';
 import { formatPlainDate, mapsLinks } from '@/lib/format';
 
 export default async function HomePage() {
-  const [home, settings, about, { upcoming }, sermons] = await Promise.all([
+  const [home, settings, about, { upcoming }, latestSermon] = await Promise.all([
     getHome(),
     getSettings(),
     getAbout(),
     getEvents(),
-    getSermons(),
+    getLatestSermon(),
   ]);
   const events = [...upcoming].sort((a, b) => Number(!!b.featured) - Number(!!a.featured)).slice(0, 3);
-  const latestSermon = sermons[0];
 
   return (
     <>
       {/* Hero */}
       <section className='relative isolate -mt-px flex min-h-[min(80vh,760px)] items-center overflow-hidden bg-navy-950'>
-        <SanityImage image={home.heroImage} fallback='/church.jpg' alt='Members worshiping at Mt. Lovely' priority className='-z-20' width={2400} />
+        <SanityImage image={home.heroImage} fallback='/church.jpg' alt='Members worshiping at Mt. Lovely' preload className='-z-20' />
         <div className='absolute inset-0 -z-10 bg-linear-to-r from-navy-950/90 via-navy-950/65 to-navy-950/20' />
         <div className='absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-navy-950/60 to-transparent' />
         <div className='container-page py-24'>
@@ -65,7 +64,7 @@ export default async function HomePage() {
         <div className='container-page grid items-center gap-14 lg:grid-cols-2'>
           <div className='relative'>
             <div className='relative aspect-4/5 overflow-hidden rounded-3xl sm:aspect-4/3 lg:aspect-4/5'>
-              <SanityImage image={home.welcomeImage} fallback='/worship.jpg' alt='The sanctuary at Mt. Lovely' sizes='(min-width: 1024px) 50vw, 100vw' width={1200} />
+              <SanityImage image={home.welcomeImage} fallback='/worship.jpg' alt='The sanctuary at Mt. Lovely' sizes='(min-width: 1024px) 50vw, 100vw' />
             </div>
             <div className='absolute -right-3 -bottom-8 hidden w-56 rounded-2xl bg-white p-5 shadow-xl sm:block'>
               <p className='font-display text-5xl text-burgundy-700'>130+</p>
@@ -78,7 +77,7 @@ export default async function HomePage() {
             <RichText value={home.welcomeBody} className='mt-6' />
             <div className='mt-8 flex items-center gap-4 rounded-2xl border border-cream-200 bg-cream-100/60 p-4'>
               <div className='relative size-16 shrink-0 overflow-hidden rounded-full'>
-                <SanityImage image={about.pastorPhoto} fallback='/harris2.jpg' alt={about.pastorName} sizes='64px' width={160} aspect={1} />
+                <SanityImage image={about.pastorPhoto} fallback='/harris2.jpg' alt={about.pastorName} sizes='64px' />
               </div>
               <div>
                 <p className='font-display text-lg text-navy-900'>{about.pastorName}</p>

@@ -19,7 +19,7 @@ export default function EventCard({ event, past = false }) {
     <article className={`card group relative flex flex-col overflow-hidden transition-shadow hover:shadow-lg ${past ? 'opacity-80' : ''}`}>
       {image && (
         <div className='relative aspect-16/9 bg-cream-100'>
-          <SanityImage image={image} sizes='(min-width: 1024px) 33vw, 100vw' width={800} aspect={16 / 9} />
+          <SanityImage image={image} sizes='(min-width: 1024px) 33vw, 100vw' />
         </div>
       )}
       <div className='flex flex-1 gap-5 p-6'>

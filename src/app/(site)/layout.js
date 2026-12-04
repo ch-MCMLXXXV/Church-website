@@ -5,9 +5,9 @@ import { getSettings } from '@/sanity/data';
 import { churchName } from '@/content/static';
 import { mapsLinks } from '@/lib/format';
 
-// Re-render pages at most once a minute so "upcoming" events roll over to
+// Re-render pages at most every 5 minutes so "upcoming" events roll over to
 // "past" on their own, even when nobody publishes anything.
-export const revalidate = 60;
+export const revalidate = 300;
 
 export default async function SiteLayout({ children }) {
   const settings = await getSettings();

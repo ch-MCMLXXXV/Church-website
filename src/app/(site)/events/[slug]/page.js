@@ -4,10 +4,17 @@ import { ArrowLeft, CalendarPlus, Clock, MapPin, Mic } from 'lucide-react';
 import RichText from '@/components/RichText';
 import SanityImage from '@/components/SanityImage';
 import { DateBadge } from '@/components/EventCard';
-import { getEvent, getSettings } from '@/sanity/data';
+import { getEvent, getEvents, getSettings } from '@/sanity/data';
 import { isSanityImage, urlFor } from '@/sanity/client';
 import { formatEventWhen, isPastEvent } from '@/lib/format';
 import { churchName } from '@/content/static';
+
+// Pre-build every known event page at deploy time; events added later are
+// built on their first visit and cached after that.
+export async function generateStaticParams() {
+  const { upcoming, past } = await getEvents();
+  return [...upcoming, ...past].map((e) => ({ slug: e.slug }));
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -70,7 +77,7 @@ export default async function EventPage({ params }) {
 
         {image && (
           <div className='relative mt-10 aspect-4/3 overflow-hidden rounded-2xl bg-cream-100'>
-            <SanityImage image={image} sizes='(min-width: 896px) 896px, 100vw' width={1600} className='object-contain' />
+            <SanityImage image={image} sizes='(min-width: 896px) 896px, 100vw' fit='contain' />
           </div>
         )}
 

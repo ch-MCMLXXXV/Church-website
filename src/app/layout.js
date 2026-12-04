@@ -2,7 +2,7 @@ import { Playfair_Display, Source_Sans_3 } from 'next/font/google';
 import './globals.css';
 import { churchName } from '@/content/static';
 
-const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' });
+const playfair = Playfair_Display({ subsets: ['latin'], style: ['normal', 'italic'], variable: '--font-playfair', display: 'swap' });
 const sourceSans = Source_Sans_3({ subsets: ['latin'], variable: '--font-source-sans', display: 'swap' });
 
 // Netlify sets URL to the site's primary address at build time.
