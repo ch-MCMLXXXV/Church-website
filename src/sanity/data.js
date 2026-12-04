@@ -44,7 +44,7 @@ const settingsQuery = defineQuery(`*[_id == "siteSettings"][0]`);
 const homeQuery = defineQuery(`*[_id == "homePage"][0]`);
 const aboutQuery = defineQuery(`*[_id == "aboutPage"][0]`);
 
-const eventFields = `_id, title, "slug": slug.current, start, end, location, speakers, summary, details, image, featured`;
+const eventFields = `_id, _updatedAt, title, "slug": slug.current, start, end, location, speakers, summary, details, image, featured`;
 const eventsQuery = defineQuery(`*[_type == "event" && defined(slug.current) && defined(start)] | order(start asc) [0...300] { ${eventFields} }`);
 const eventQuery = defineQuery(`*[_type == "event" && slug.current == $slug][0] { ${eventFields} }`);
 
