@@ -86,7 +86,7 @@ export default function SiteFooter({ settings }) {
       <div className='border-t border-white/10'>
         <div className='container-page flex flex-col gap-2 py-6 text-sm text-navy-300 sm:flex-row sm:justify-between'>
           <p>© {new Date().getFullYear()} {churchName}. All rights reserved.</p>
-          <p>Site by BuiltByCHarris</p>
+          <p>Site by Black Lion Technologies LLC</p>
         </div>
       </div>
     </footer>
