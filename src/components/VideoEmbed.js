@@ -1,24 +1,12 @@
 import Image from 'next/image';
 import { PlayCircle } from 'lucide-react';
 import { youtubeId } from '@/lib/format';
+import YouTubePlayer from './YouTubePlayer';
 
 /** YouTube links play inline; anything else (e.g. Facebook) opens in a new tab. */
 export default function VideoEmbed({ url, title }) {
   const id = youtubeId(url);
-  if (id) {
-    return (
-      <div className='relative aspect-video overflow-hidden rounded-2xl bg-navy-950'>
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}?rel=0`}
-          title={title}
-          loading='lazy'
-          allow='accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
-          allowFullScreen
-          className='absolute inset-0 size-full'
-        />
-      </div>
-    );
-  }
+  if (id) return <YouTubePlayer id={id} title={title} />;
   return <VideoLinkTile url={url} title={title} />;
 }
 

@@ -28,7 +28,7 @@ export default async function AboutPage() {
       <section id='history' className='py-24'>
         <div className='container-page grid gap-14 lg:grid-cols-[1fr_1.2fr]'>
           <div className='relative aspect-4/3 overflow-hidden rounded-3xl lg:sticky lg:top-28 lg:aspect-4/5 lg:self-start'>
-            <SanityImage image={about.historyImage} fallback='/pulpit.jpg' alt='The pulpit at Mt. Lovely' sizes='(min-width: 1024px) 45vw, 100vw' width={1200} />
+            <SanityImage image={about.historyImage} fallback='/pulpit.jpg' alt='The pulpit at Mt. Lovely' sizes='(min-width: 1024px) 45vw, 100vw' />
           </div>
           <div>
             <p className='eyebrow'>Our History</p>
@@ -43,7 +43,7 @@ export default async function AboutPage() {
           <div className='card mx-auto grid max-w-5xl overflow-hidden md:grid-cols-[0.8fr_1.4fr]'>
             <div className='bg-navy-900'>
               <div className='relative aspect-4/3 sm:aspect-4/5'>
-                <SanityImage image={about.pastorPhoto} fallback='/harris2.jpg' alt={about.pastorName} sizes='(min-width: 768px) 35vw, 100vw' width={900} className='object-[50%_30%]' />
+                <SanityImage image={about.pastorPhoto} fallback='/harris2.jpg' alt={about.pastorName} sizes='(min-width: 768px) 35vw, 100vw' className='object-[50%_30%]' />
                 <div className='absolute inset-x-0 bottom-0 bg-linear-to-t from-navy-950/90 to-transparent p-6 pt-20'>
                   <p className='font-display text-2xl text-white'>{about.pastorName}</p>
                   <p className='text-sm font-semibold tracking-wide text-gold-300 uppercase'>{about.pastorTitle}</p>

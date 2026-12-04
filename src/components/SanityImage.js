@@ -1,27 +1,24 @@
-import Image from 'next/image';
-import { isSanityImage, urlFor } from '@/sanity/client';
+import NextImage from 'next/image';
+import { Image as SanityCdnImage } from 'next-sanity/image';
+import { isSanityImage } from '@/sanity/client';
+import { dataset, projectId } from '@/sanity/env';
 
 /**
  * Renders an image uploaded in the admin panel, or a local fallback photo
  * from /public when the editor hasn't uploaded one.
- * Always used with `fill`, so the parent needs a size and `relative`.
+ *
+ * Uploaded images are requested straight from Sanity's image CDN at the
+ * exact width each screen needs (no second resize on Netlify), and the
+ * editor's hotspot sets the focal point.
+ *
+ * Always uses `fill`, so the parent needs a size and `relative`.
  */
-export default function SanityImage({ image, fallback, alt = '', sizes = '100vw', width = 1600, aspect, className = '', priority }) {
-  let src = fallback;
+export default function SanityImage({ image, fallback, alt = '', sizes = '100vw', className = '', fit = 'cover', preload }) {
+  const fitClass = fit === 'contain' ? 'object-contain' : 'object-cover';
+  const shared = { alt: image?.alt || alt, fill: true, sizes, preload, className: `${fitClass} ${className}` };
   if (isSanityImage(image)) {
-    let b = urlFor(image).width(width);
-    if (aspect) b = b.height(Math.round(width / aspect));
-    src = b.url();
+    return <SanityCdnImage src={image} projectId={projectId} dataset={dataset} {...shared} />;
   }
-  if (!src) return null;
-  return (
-    <Image
-      src={src}
-      alt={image?.alt || alt}
-      fill
-      sizes={sizes}
-      priority={priority}
-      className={`object-cover ${className}`}
-    />
-  );
+  if (!fallback) return null;
+  return <NextImage src={fallback} {...shared} />;
 }
