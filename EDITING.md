@@ -1,6 +1,7 @@
 # How to update the Mt. Lovely website
 
-Go to **your-website-address/admin** and sign in with the account you were invited with.
+Scroll to the very bottom of any page on the website and click **Admin Login** (or go straight to
+**your-website-address/admin**). Sign in with the account you were invited with.
 
 On the left you'll see:
 

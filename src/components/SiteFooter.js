@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Clock, MapPin, Phone, Mail } from 'lucide-react';
+import { Clock, LockKeyhole, MapPin, Phone, Mail } from 'lucide-react';
 import { navLinks } from './nav-links';
 import SocialIcons from './SocialIcons';
 import { mapsLinks, telHref } from '@/lib/format';
@@ -86,7 +86,14 @@ export default function SiteFooter({ settings }) {
       <div className='border-t border-white/10'>
         <div className='container-page flex flex-col gap-2 py-6 text-sm text-navy-300 sm:flex-row sm:justify-between'>
           <p>© {new Date().getFullYear()} {churchName}. All rights reserved.</p>
-          <p>Site by Black Lion Technologies LLC</p>
+          <div className='flex flex-wrap items-center gap-x-5 gap-y-2'>
+            <p>Site by Black Lion Technologies LLC</p>
+            {/* prefetch={false}: don't download the large admin app for every visitor. */}
+            <Link href='/admin' prefetch={false} rel='nofollow' className='inline-flex items-center gap-1.5 text-navy-100 hover:text-white'>
+              <LockKeyhole className='size-3.5' aria-hidden />
+              Admin Login
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
